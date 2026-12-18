@@ -14,8 +14,60 @@ const structuredData = {
       "@id": `${siteUrl}#organization`,
       name: siteName,
       url: siteUrl,
-      logo: new URL("/image (1).png", siteUrl).toString(),
-      areaServed: "Australia",
+      logo: {
+        "@type": "ImageObject",
+        "@id": `${siteUrl}#logo`,
+        url: new URL("/image (2).png", siteUrl).toString(),
+        contentUrl: new URL("/image (2).png", siteUrl).toString(),
+        caption: `${siteName} Logo`,
+      },
+      image: { "@id": `${siteUrl}#logo` },
+      description:
+        "Crux Publishing House offers complete book publishing services in Australia, from writing and editing to book design, printing, and distribution.",
+      email: "info@cruxpublishinghouse.com.au",
+      telephone: "+61-2-6190-6580",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "368 Sussex St",
+        addressLocality: "Sydney",
+        addressRegion: "NSW",
+        postalCode: "2000",
+        addressCountry: "AU",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+61-2-6190-6580",
+        email: "info@cruxpublishinghouse.com.au",
+        contactType: "customer service",
+        areaServed: "AU",
+        availableLanguage: "English",
+      },
+      sameAs: [
+        "https://www.facebook.com/CruxPublishingHouse/",
+        "https://www.instagram.com/cruxpublishinghouse/",
+      ],
+    },
+    {
+      "@type": ["LocalBusiness", "ProfessionalService"],
+      "@id": `${siteUrl}#localbusiness`,
+      name: siteName,
+      url: siteUrl,
+      image: new URL("/image (2).png", siteUrl).toString(),
+      logo: new URL("/image (2).png", siteUrl).toString(),
+      description:
+        "Australia-based self-publishing company offering ghostwriting, editing, book design, distribution and marketing under one roof.",
+      telephone: "+61-2-6190-6580",
+      email: "info@cruxpublishinghouse.com.au",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "368 Sussex St",
+        addressLocality: "Sydney",
+        addressRegion: "NSW",
+        postalCode: "2000",
+        addressCountry: "AU",
+      },
+      areaServed: { "@type": "Country", name: "Australia" },
+      parentOrganization: { "@id": `${siteUrl}#organization` },
       sameAs: [
         "https://www.facebook.com/CruxPublishingHouse/",
         "https://www.instagram.com/cruxpublishinghouse/",
@@ -87,7 +139,9 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="min-h-full flex flex-col">

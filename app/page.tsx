@@ -3,7 +3,7 @@ import AtSouthernCross, {
   defaultAtSouthernCrossCards,
 } from "@/components/AtSouthernCross";
 import ComprehensivePublishing from "@/components/ComprehensivePublishing";
-import FAQs from "@/components/FAQs";
+import FAQs, { defaultFaqItems } from "@/components/FAQs";
 import GetInTouch from "@/components/GetInTouch";
 import HomeHero from "@/components/HomeHero";
 import HowItWorks from "@/components/HowItWorks";
@@ -20,6 +20,107 @@ import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 import { createPageMetadata } from "./seo";
 
+const homeStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ImageObject",
+      "@id": "https://www.cruxpublishinghouse.com.au/#primaryimage",
+      url: "https://www.cruxpublishinghouse.com.au/home/Mask%20group.webp",
+      contentUrl: "https://www.cruxpublishinghouse.com.au/home/Mask%20group.webp",
+      caption: "Professional Book Publishing Services in Australia",
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.cruxpublishinghouse.com.au/#webpage",
+      url: "https://www.cruxpublishinghouse.com.au/",
+      name: "Crux Publishing House | Australian Book Publishers",
+      description:
+        "Crux Publishing House offers complete book publishing services in Australia, from writing and editing to book design, printing, and distribution.",
+      inLanguage: "en-AU",
+      isPartOf: { "@id": "https://www.cruxpublishinghouse.com.au/#website" },
+      about: { "@id": "https://www.cruxpublishinghouse.com.au/#organization" },
+      primaryImageOfPage: {
+        "@id": "https://www.cruxpublishinghouse.com.au/#primaryimage",
+      },
+      breadcrumb: { "@id": "https://www.cruxpublishinghouse.com.au/#breadcrumb" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.cruxpublishinghouse.com.au/#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.cruxpublishinghouse.com.au/",
+        },
+      ],
+    },
+    ...[
+      {
+        path: "/publishing-services",
+        name: "Book Publishing Services",
+        serviceType: "Self-publishing",
+        description:
+          "End-to-end self-publishing: editing, formatting, cover design, ISBN, distribution to 40+ global platforms and marketing.",
+      },
+      {
+        path: "/publishing-services/book-writing-service",
+        name: "Book Writing Service",
+        serviceType: "Ghostwriting",
+        description:
+          "Ghostwriting and manuscript development that sounds authentically like the author.",
+      },
+      {
+        path: "/publishing-services/book-formatting",
+        name: "Book Formatting",
+        serviceType: "Book formatting",
+        description:
+          "Professional interior formatting and typography for print and eBook.",
+      },
+      {
+        path: "/publishing-services/childrenbook-publishing",
+        name: "Children's Book Publishing",
+        serviceType: "Children's book publishing",
+        description:
+          "Writing, illustration and publishing support for children's books.",
+      },
+      {
+        path: "/publishing-services/book-marketing",
+        name: "Book Marketing",
+        serviceType: "Book marketing",
+        description:
+          "Author branding, Amazon A+ content, platform listings and promotional strategy.",
+      },
+      {
+        path: "/audiobook-service",
+        name: "Audiobook Service",
+        serviceType: "Audiobook production",
+        description: "Professional audiobook narration and production.",
+      },
+    ].map(({ path, ...service }) => ({
+      "@type": "Service",
+      "@id": `https://www.cruxpublishinghouse.com.au${path}#service`,
+      ...service,
+      url: `https://www.cruxpublishinghouse.com.au${path}`,
+      provider: {
+        "@id": "https://www.cruxpublishinghouse.com.au/#localbusiness",
+      },
+      areaServed: { "@type": "Country", name: "Australia" },
+    })),
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.cruxpublishinghouse.com.au/#faq",
+      mainEntity: defaultFaqItems.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ],
+};
+
 export const metadata: Metadata = createPageMetadata({
   title: "Crux Publishing House | Australian Book Publishers",
   description:
@@ -29,7 +130,14 @@ export const metadata: Metadata = createPageMetadata({
 
 export default function Home() {
   return (
-    <section className="relative isolate bg-[#F7F1D7]">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <section className="relative isolate bg-[#F7F1D7]">
       <MotionSection delay={0.02} distance={18}>
         <HomeHero />
       </MotionSection>
@@ -132,6 +240,7 @@ export default function Home() {
       <MotionSection delay={0.04}>
         <FAQs />
       </MotionSection>
-    </section>
+      </section>
+    </>
   );
 }
